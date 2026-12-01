@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --hatch: rgba(100, 116, 139, 0.12);
+  }
+  .dark {
+    --hatch: rgba(148, 163, 184, 0.07);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-slate-100 font-sans text-slate-900 antialiased dark:bg-slate-900 dark:text-slate-100;
+  }
+}
+
+@layer utilities {
+  /* Hachurado diagonal bem leve para as áreas sem atividade */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--hatch) 0 1px,
+      transparent 1px 9px
+    );
+  }
+}
