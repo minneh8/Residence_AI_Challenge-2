@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glaux · Seu calendário</title>
+    <script>
+      // Aplica modo, tema e conforto antes de renderizar, para não piscar o tema errado.
+      // As chaves e valores são os mesmos de src/hooks/useTema.ts.
+      (function () {
+        var p = null
+        try { p = JSON.parse(localStorage.getItem('glaux-preferencias') || 'null') } catch (e) {}
+        p = p || {}
+        var modo = p.modo
+        if (modo !== 'light' && modo !== 'dark' && modo !== 'system') {
+          var antigo = null
+          try { antigo = localStorage.getItem('glaux-tema') } catch (e) {}
+          modo = antigo === 'light' || antigo === 'dark' ? antigo : 'system'
+        }
+        if (modo === 'system') {
+          modo = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        var temas = ['glaux', 'brasa', 'floresta', 'brisa', 'terra', 'oceano', 'sol']
+        var root = document.documentElement
+        if (modo === 'dark') root.classList.add('dark')
+        root.style.colorScheme = modo
+        root.setAttribute('data-tema', temas.indexOf(p.tema) >= 0 ? p.tema : 'glaux')
+        if (p.reduzirTransparencia === true) root.setAttribute('data-transparencia', 'reduzida')
+        if (p.reduzirAnimacoes === true) root.setAttribute('data-movimento', 'reduzido')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+/*
+ * Liquid glass do Glaux.
+ *
+ * Use só em: sidebar, header, segmented control/abas, painéis laterais,
+ * popovers, toasts e o card principal (hero) de cada tela.
+ * Listas e cards com muito texto ficam sólidos (bg-white/80 dark:bg-slate-900/70).
+ *
+ * Os seletores usam :where() (especificidade zero), então qualquer utilitário
+ * do Tailwind (rounded-*, p-*, etc.) sobrescreve estes valores sem brigar.
+ */
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-subtle-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 32px rgba(15, 23, 42, 0.08);
+  --glass-subtle-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 8px rgba(15, 23, 42, 0.06);
+  /* Fallback sem backdrop-filter: tom sólido equivalente */
+  --glass-solid: #f8fafc;
+  --glass-subtle-solid: #eef2f6;
+}
+
+.dark {
+  --glass-bg: rgba(15, 23, 42, 0.45);
+  --glass-subtle-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 32px rgba(2, 6, 23, 0.4);
+  --glass-subtle-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 8px rgba(2, 6, 23, 0.3);
+  --glass-solid: #172033;
+  --glass-subtle-solid: #1c263a;
+}
+
+:where(.glass) {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+}
+
+:where(.glass-subtle) {
+  background: var(--glass-subtle-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-subtle-shadow);
+  border-radius: 16px;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :where(.glass) {
+    background: var(--glass-solid);
+  }
+  :where(.glass-subtle) {
+    background: var(--glass-subtle-solid);
+  }
+}

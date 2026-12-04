@@ -6,6 +6,7 @@ import shutil
 import sys
 import time
 import unicodedata
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import urlparse
@@ -609,3 +610,94 @@ class CanvasService:
             for a in tarefas
         ]
         gravar_json_atomico(pasta / "assignments.json", dados)
+
+    # --------------------------------------------------------------------------
+    # Dados extras para a interface: professores, notas e anúncios
+    # --------------------------------------------------------------------------
+    def salvar_extras_curso(self, course_id: int, dias_avisos: int = 120) -> Dict[str, bool]:
+        """Grava curso.json (nome e professores), notas.json e avisos.json em data/raw/<id>/.
+
+        Usado pela API do frontend, depois de sincronizar_curso. Cada parte é
+        independente: uma falha (ex.: anúncios desativados no curso) fica no log
+        e não impede as outras. Erro de token continua subindo.
+
+        Returns:
+            {"curso": bool, "notas": bool, "avisos": bool}: o que foi gravado.
+        """
+        pasta = self.raw_dir / str(course_id)
+        pasta.mkdir(parents=True, exist_ok=True)
+        gravados = {"curso": False, "notas": False, "avisos": False}
+
+        course = self._com_retentativas(
+            lambda: self.canvas.get_course(course_id, include=["teachers"]),
+            f"abrir o curso {course_id}",
+        )
+
+        def parte(nome: str, funcao) -> None:
+            try:
+                funcao()
+                gravados[nome] = True
+            except CanvasAuthError:
+                raise
+            except Exception as e:
+                logger.warning("Curso %s: falha ao salvar %s (%s).", course_id, nome, e)
+                print(f" [Canvas] Aviso: {nome} do curso {course_id} indisponível ({e}).")
+
+        def salvar_curso() -> None:
+            professores = [
+                t.get("display_name") or t.get("name")
+                for t in (getattr(course, "teachers", None) or [])
+                if isinstance(t, dict) and (t.get("display_name") or t.get("name"))
+            ]
+            gravar_json_atomico(pasta / "curso.json", {
+                "id": course_id,
+                "nome": getattr(course, "name", "") or "",
+                "professores": professores,
+            })
+
+        def salvar_notas() -> None:
+            tarefas = self._iterar_paginado(
+                lambda: course.get_assignments(include=["submission"]),
+                f"listar as notas do curso {course_id}",
+            )
+            notas = []
+            for a in tarefas:
+                envio = getattr(a, "submission", None) or {}
+                nota = envio.get("score") if isinstance(envio, dict) else None
+                if nota is None:
+                    continue
+                notas.append({
+                    "id": a.id,
+                    "name": getattr(a, "name", ""),
+                    "score": nota,
+                    "points_possible": getattr(a, "points_possible", None),
+                    "graded_at": envio.get("graded_at"),
+                    "due_at": getattr(a, "due_at", None),
+                })
+            gravar_json_atomico(pasta / "notas.json", notas)
+
+        def salvar_avisos() -> None:
+            inicio = (datetime.now(timezone.utc) - timedelta(days=dias_avisos)).date().isoformat()
+            anuncios = self._iterar_paginado(
+                lambda: self.canvas.get_announcements(
+                    context_codes=[f"course_{course_id}"], start_date=inicio
+                ),
+                f"listar os anúncios do curso {course_id}",
+            )
+            avisos = []
+            for a in anuncios:
+                autor = getattr(a, "author", None) or {}
+                avisos.append({
+                    "id": a.id,
+                    "title": getattr(a, "title", "") or "",
+                    "message": getattr(a, "message", "") or "",
+                    "posted_at": getattr(a, "posted_at", None),
+                    "author": (autor.get("display_name") if isinstance(autor, dict) else None)
+                    or getattr(a, "user_name", None),
+                })
+            gravar_json_atomico(pasta / "avisos.json", avisos)
+
+        parte("curso", salvar_curso)
+        parte("notas", salvar_notas)
+        parte("avisos", salvar_avisos)
+        return gravados

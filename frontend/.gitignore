@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+*.tsbuildinfo
+
+# Variáveis de ambiente (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# O .gitignore da raiz (Python) ignora qualquer pasta lib/ e data/.
+# Aqui elas são código-fonte do front e precisam ser versionadas.
+!src/lib/
+!src/data/

@@ -1,0 +1,228 @@
+/*
+ * Temas de cores do Glaux.
+ *
+ * Cada tema define, no <html data-tema="...">, as variáveis abaixo (canais RGB,
+ * para o Tailwind aceitar opacidade: bg-accent/20). Variante escura em .dark.
+ *
+ *   --accent           preenchimento (botão principal, item ativo da sidebar)
+ *   --accent-hover     hover do preenchimento
+ *   --accent-soft      fundo suave (selos "Novo", destaques)
+ *   --accent-contrast  texto sobre --accent (AA garantido)
+ *   --accent-ink       texto e links sobre a superfície (AA garantido)
+ *   --accent-ring      foco e indicadores (3:1 com o fundo)
+ *   --ambient-1..3     manchas do fundo (3 primeiras cores da paleta)
+ *   --surface-tint     fundo da página, com leve tom da paleta
+ *
+ * As cores com significado fixo (Glaux, Professor, status e matérias) não
+ * passam por aqui e não mudam com o tema.
+ */
+/* glaux (padrão): os mesmos valores aprovados antes dos temas */
+:root,
+[data-tema='glaux'] {
+  --accent: 37 99 235;
+  --accent-hover: 29 78 216;
+  --accent-soft: 219 234 254;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 29 78 216;
+  --accent-ring: 59 130 246;
+  --ambient-1: #3B82F6;
+  --ambient-2: #14B8A6;
+  --ambient-3: #3B82F6;
+  --surface-tint: #F1F5F9;
+}
+.dark,
+[data-tema='glaux'].dark {
+  --accent: 37 99 235;
+  --accent-hover: 29 78 216;
+  --accent-soft: 30 41 82;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 147 197 253;
+  --accent-ring: 59 130 246;
+  --ambient-1: #3B82F6;
+  --ambient-2: #14B8A6;
+  --ambient-3: #3B82F6;
+  --surface-tint: #020617;
+}
+/* brasa */
+[data-tema='brasa'] {
+  --accent: 214 58 0;
+  --accent-hover: 188 51 0;
+  --accent-soft: 255 229 219;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 193 52 0;
+  --accent-ring: 255 69 0;
+  --ambient-1: #C00A0A;
+  --ambient-2: #FF4500;
+  --ambient-3: #FFB03B;
+  --surface-tint: #EEE7EB;
+}
+[data-tema='brasa'].dark {
+  --accent: 214 60 3;
+  --accent-hover: 188 53 3;
+  --accent-soft: 75 35 32;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 255 103 46;
+  --accent-ring: 255 69 0;
+  --ambient-1: #C00A0A;
+  --ambient-2: #FF4500;
+  --ambient-3: #FFB03B;
+  --surface-tint: #0F0616;
+}
+
+/* floresta */
+[data-tema='floresta'] {
+  --accent: 36 118 42;
+  --accent-hover: 32 104 37;
+  --accent-soft: 224 236 225;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 36 118 42;
+  --accent-ring: 36 118 42;
+  --ambient-1: #24762A;
+  --ambient-2: #5A9E6A;
+  --ambient-3: #FFA800;
+  --surface-tint: #E5EDED;
+}
+[data-tema='floresta'].dark {
+  --accent: 58 132 63;
+  --accent-hover: 51 116 55;
+  --accent-soft: 20 47 42;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 103 160 108;
+  --accent-ring: 58 132 63;
+  --ambient-1: #24762A;
+  --ambient-2: #5A9E6A;
+  --ambient-3: #FFA800;
+  --surface-tint: #040E18;
+}
+
+/* brisa */
+[data-tema='brisa'] {
+  --accent: 78 124 130;
+  --accent-hover: 69 109 114;
+  --accent-soft: 232 240 241;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 71 113 119;
+  --accent-ring: 94 149 157;
+  --ambient-1: #8BB7BE;
+  --ambient-2: #C1D7CE;
+  --ambient-3: #F4EEA0;
+  --surface-tint: #EBF1F5;
+}
+[data-tema='brisa'].dark {
+  --accent: 78 124 130;
+  --accent-hover: 69 109 114;
+  --accent-soft: 35 55 71;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 121 166 173;
+  --accent-ring: 94 149 157;
+  --ambient-1: #8BB7BE;
+  --ambient-2: #C1D7CE;
+  --ambient-3: #F4EEA0;
+  --surface-tint: #0C1223;
+}
+
+/* terra */
+[data-tema='terra'] {
+  --accent: 135 114 82;
+  --accent-hover: 119 100 72;
+  --accent-soft: 239 236 231;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 122 103 74;
+  --accent-ring: 139 118 85;
+  --ambient-1: #8B7655;
+  --ambient-2: #8E9A7B;
+  --ambient-3: #D9C9A8;
+  --surface-tint: #EBEDEF;
+}
+[data-tema='terra'].dark {
+  --accent: 135 114 82;
+  --accent-hover: 119 100 72;
+  --accent-soft: 46 47 53;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 167 150 125;
+  --accent-ring: 139 118 85;
+  --ambient-1: #8B7655;
+  --ambient-2: #8E9A7B;
+  --ambient-3: #D9C9A8;
+  --surface-tint: #0C0E1B;
+}
+
+/* oceano */
+[data-tema='oceano'] {
+  --accent: 53 91 120;
+  --accent-hover: 47 80 106;
+  --accent-soft: 227 232 236;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 53 91 120;
+  --accent-ring: 53 91 120;
+  --ambient-1: #355B78;
+  --ambient-2: #7BA9CD;
+  --ambient-3: #C9DDEC;
+  --surface-tint: #E6ECF1;
+}
+[data-tema='oceano'].dark {
+  --accent: 77 111 136;
+  --accent-hover: 68 98 120;
+  --accent-soft: 25 40 62;
+  --accent-contrast: 255 255 255;
+  --accent-ink: 122 147 166;
+  --accent-ring: 89 121 144;
+  --ambient-1: #355B78;
+  --ambient-2: #7BA9CD;
+  --ambient-3: #C9DDEC;
+  --surface-tint: #060C1E;
+}
+
+/* sol */
+[data-tema='sol'] {
+  --accent: 255 195 0;
+  --accent-hover: 235 179 0;
+  --accent-soft: 255 247 219;
+  --accent-contrast: 61 48 0;
+  --accent-ink: 135 103 0;
+  --accent-ring: 178 136 0;
+  --ambient-1: #FFD500;
+  --ambient-2: #FFC300;
+  --ambient-3: #FFF3B0;
+  --surface-tint: #F2F3EA;
+}
+[data-tema='sol'].dark {
+  --accent: 255 204 38;
+  --accent-hover: 235 188 35;
+  --accent-soft: 75 66 32;
+  --accent-contrast: 61 48 0;
+  --accent-ink: 255 195 0;
+  --accent-ring: 255 195 0;
+  --ambient-1: #FFD500;
+  --ambient-2: #FFC300;
+  --ambient-3: #FFF3B0;
+  --surface-tint: #141415;
+}
+
+/* Troca de tema: transição de cor de 300 ms no app inteiro (só durante a troca). */
+.tema-transicao,
+.tema-transicao *,
+.tema-transicao *::before,
+.tema-transicao *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, outline-color !important;
+  transition-duration: 300ms !important;
+  transition-timing-function: ease !important;
+}
+
+/* Conforto: reduzir transparência troca todo vidro por fundo sólido. */
+[data-transparencia='reduzida'] :where(.glass) {
+  background: var(--glass-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-transparencia='reduzida'] :where(.glass-subtle) {
+  background: var(--glass-subtle-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Conforto: reduzir animações também para as animações em CSS. */
+[data-movimento='reduzido'] .skeleton::after {
+  animation: none;
+  display: none;
+}
